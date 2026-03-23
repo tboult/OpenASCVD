@@ -1,6 +1,6 @@
 import numpy as np
 import matplotlib.pyplot as plt
-from pseudo_charm_lib import PseudoCharm
+from opencharm_lib import OpenCharm
 
 # ==============================================================================
 # CONFIGURATION
@@ -65,7 +65,7 @@ def generate_heatmap_data(x_range, y_range, x_key, y_key):
             data[y_key] = Y[i, j]
             
             # Calculate Risk (No rounding for smooth gradients)
-            Z[i, j] = PseudoCharm.calculate_risk(data, round_output=False)
+            Z[i, j] = OpenCharm.calculate_risk(data, round_output=False)
             
     return X, Y, Z
 
@@ -180,7 +180,7 @@ def plot_sensitivity_heatmaps():
     plt.subplot(2, 3, 6)
     plt.axis('off')
     
-    c = PseudoCharm.COEFFICIENTS_WITH_CRP
+    c = OpenCharm.COEFFICIENTS_WITH_CRP
     tc_beta = c['TC']
     
     # Helper to format row

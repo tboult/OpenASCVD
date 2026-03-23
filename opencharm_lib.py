@@ -1,8 +1,8 @@
 import math
 
-class PseudoCharm:
+class OpenCharm:
     """
-    PseudoCHARM Cardiovascular Risk Calculator (Standalone Library based on AstroCharm)
+    OpenCHARM Cardiovascular Risk Calculator (Standalone Library based on AstroCharm)
     By Terry Boult
 
     Reverse-engineered to match the official AstroCharm calculator.

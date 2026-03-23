@@ -2,13 +2,13 @@ import math
 import sys
 
 # --- IMPORTS ---
-# Ensure pseudo_charm_lib.py and validation_dataset.py are in the same folder
+# Ensure open_charm_lib.py and validation_dataset.py are in the same folder
 try:
-    from pseudo_charm_lib import PseudoCharm
-    from pseudocharm_validation_dataset import validation_dataset
+    from opencharm_lib import OpenCharm
+    from opencharm_validation_dataset import validation_dataset
 except ImportError as e:
     print(f"CRITICAL ERROR: {e}")
-    print("Please ensure 'pseudo_charm_lib.py' and 'validation_dataset.py' are in the current directory.")
+    print("Please ensure 'open_charm_lib.py' and 'validation_dataset.py' are in the current directory.")
     sys.exit(1)
 
 def run_validation():
@@ -64,10 +64,10 @@ def run_validation():
             official = float(case['official_risk'])
             
             # A. Get Rounded Output (for Exact Match check)
-            calc_rounded = PseudoCharm.calculate_risk(case, round_output=True)
+            calc_rounded = OpenCharm.calculate_risk(case, round_output=True)
             
             # B. Get Raw Output (for MSE/Precision check)
-            calc_raw = PseudoCharm.calculate_risk(case, round_output=False)
+            calc_raw = OpenCharm.calculate_risk(case, round_output=False)
             
             # Check Match
             # We allow a tiny epsilon for float comparison, though rounded should be exact
